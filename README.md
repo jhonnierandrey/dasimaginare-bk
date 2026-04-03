@@ -1,73 +1,182 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# 📸 dasimaginare API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A lightweight and modern **NestJS API** for fetching high-quality images from the Pixabay API.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Built as part of the **Dasimaginare** project — a simple and fast image discovery experience powered by a clean backend and a modern frontend.
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🚀 Features
 
-## Installation
+- 🔍 Search images using keywords
+- 📄 Pagination support
+- 🧭 Orientation filtering (all, horizontal, vertical)
+- ⚡ Fast and lightweight NestJS architecture
+- 🔐 Environment-based configuration
+- 🌐 CORS configurable for frontend integration
+
+---
+
+## 🧱 Tech Stack
+
+- **Framework:** NestJS
+- **HTTP Client:** Axios
+- **Validation:** class-validator, class-transformer
+- **Config:** @nestjs/config
+
+---
+
+## 📦 Installation
 
 ```bash
-$ npm install
+git clone https://github.com/your-username/dasimaginare-api.git
+cd dasimaginare-api
+npm install
 ```
 
-## Running the app
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file in the root of the project:
+
+```env
+PORT=4000
+API_KEY=your_pixabay_api_key
+PIXABAY_URL=https://pixabay.com/api/
+CORS_ALLOWED_ORIGINS=["http://localhost:3000"]
+```
+
+### Variables Explained
+
+| Variable               | Description                                |
+| ---------------------- | ------------------------------------------ |
+| `PORT`                 | Port where the API will run                |
+| `API_KEY`              | Your Pixabay API key                       |
+| `PIXABAY_URL`          | Base URL for Pixabay API                   |
+| `CORS_ALLOWED_ORIGINS` | Allowed frontend origins (comma-separated) |
+
+---
+
+## ▶️ Running the App
 
 ```bash
 # development
-$ npm run start
+npm run start:dev
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+# production
+npm run build
+npm run start:prod
 ```
 
-## Test
+---
+
+## 🔌 API Endpoints
+
+### 📍 Search Images
+
+```http
+GET /api/images
+```
+
+#### Query Parameters
+
+| Param         | Type   | Required | Description                   |
+| ------------- | ------ | -------- | ----------------------------- |
+| `search`      | string | ✅       | Search keyword                |
+| `page`        | number | ❌       | Page number (default: 1)      |
+| `orientation` | string | ❌       | all \| horizontal \| vertical |
+
+#### Example
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+http://localhost:4000/api/images?search=mountains&page=1&orientation=all
 ```
 
-## Support
+---
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+## 📄 Response Example
 
-## Stay in touch
+```json
+{
+  "total": 500,
+  "totalHits": 100,
+  "hits": [
+    {
+      "id": 123,
+      "pageURL": "https://pixabay.com/...",
+      "type": "photo",
+      "tags": "mountains, nature",
+      "previewURL": "...",
+      "webformatURL": "...",
+      "largeImageURL": "..."
+    }
+  ]
+}
+```
 
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
-## License
+## 🌐 CORS Configuration
 
-Nest is [MIT licensed](LICENSE).
+CORS is enabled using the `CORS_ALLOWED_ORIGINS` variable.
+
+You can define multiple origins separated by commas:
+
+```env
+CORS_ALLOWED_ORIGINS=["http://localhost:3000","https://your-frontend.com"]
+```
+
+---
+
+## 🧪 Testing the API
+
+Once running, open:
+
+```bash
+http://localhost:4000/api/images?search=city
+```
+
+---
+
+## 🛠️ Project Structure
+
+```bash
+src/
+├── api/
+│   ├── api.controller.ts
+│   ├── api.service.ts
+├── config/
+├── app.module.ts
+├── main.ts
+```
+
+---
+
+## ✨ Future Improvements
+
+- 🔄 Caching layer (Redis or memory)
+- ❤️ Favorites / bookmarks support
+- 📊 Analytics (search trends)
+- 🎯 Advanced filters (color, category, size)
+- ♾️ Infinite scrolling optimization
+
+---
+
+## 👨‍💻 Author
+
+Developed by **JAES Made It**  
+🌐 https://www.jaesmadeit.com/
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## ⚠️ Disclaimer
+
+This API acts as a proxy to the Pixabay API.  
+All images and content belong to their respective owners and are subject to Pixabay's licensing terms.
