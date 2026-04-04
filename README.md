@@ -29,7 +29,7 @@ Built as part of the **Dasimaginare** project — a simple and fast image discov
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/your-username/dasimaginare-api.git
+git clone https://github.com/jhonnierandrey/dasimaginare-api.git
 cd dasimaginare-api
 npm install
 ```
